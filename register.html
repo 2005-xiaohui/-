@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>注册 - 山水之间旅游</title>
+    <!-- Tailwind CSS框架：提供基础样式重置(Preflight)，统一各浏览器默认样式 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* ========== 全局重置 ========== */
+        body {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;           /* 让padding不增加元素总尺寸 */
+            background-color: #f5f5f5;         /* 浅灰背景 */
+            font-family: "Microsoft YaHei", Arial, sans-serif;  /* 微软雅黑字体 */
+        }
+
+        /* ========== 注册卡片 ========== */
+        .two {
+            width: 400px;
+            height: 425px;                     /* 高度固定 */
+            border: 1px solid white;
+            background-color: #ffffff;
+            text-align: center;
+
+            /* 绝对定位居中 */
+            position: absolute;
+            top: 0;                          /* 上边贴顶 */
+            bottom: 0;                       /* 下边贴底 */
+            left: 0;                         /* 左边贴左 */
+            right: 0;                        /* 右边贴右 */
+            margin: auto;                    /* 四边auto = 自动均分 = 居中 */
+
+            padding: 20px;
+        }
+
+        /* ========== 标题 ========== */
+        .three {
+            font-size: 25px;                 /* 字体大小 */
+            font-family: 微软雅黑;
+            color: black;                    /* 字体颜色 */
+            font-weight: bold;               /* 字体加粗 */
+        }
+
+        .four {
+            font-size: 15px;                 /* 字体大小 */
+            font-family: 微软雅黑;
+            color: gray;                     /* 字体颜色 */
+            font-weight: normal;             /* 字体正常粗细 */
+            margin: 5px;
+        }
+
+        /* ========== 输入框（账号、密码、确认密码）========== */
+        .five, .six, .seven {
+            border: 1px solid #d1d5db;       /* 浅灰色边框 */
+            width: 100%;                     /* 撑满父容器 */
+            height: 50px;                    /* 固定高度 */
+            padding: 10px;                   /* 内边距 */
+            border-radius: 8px;              /* 圆角 */
+            margin: 5px;
+        }
+
+        /* ========== 注册按钮 ========== */
+        .eight {
+            border: 1px solid #d1d5db;
+            width: 100%;
+            height: 50px;
+            padding: 10px;
+            background-color: #2563eb;      /* 蓝色背景 */
+            margin-top: 10px;
+            border-radius: 8px;
+            font-size: 15px;                /* 字号 */
+            color: #ffffff;                 /* 白色文字 */
+            font-weight: 600;               /* 半粗体 */
+        }
+
+        /* ========== 登录提示文字 ========== */
+        .login {
+            margin-top: 15px;
+            color: gray;
+        }
+
+        .zhuce {
+            color: #1d4ed8;                 /* 蓝色链接 */
+        }
+
+        /* ========== 返回首页 ========== */
+        .back-link {
+            margin-top: 10px;
+            font-weight: 500;
+        }
+
+        .home-link {
+            color: #888888;                 /* 灰色文字 */
+            text-decoration: none;          /* 去掉下划线 */
+            transition: color 0.3s;         /* 颜色变化时有过渡动画 */
+        }
+
+        .home-link:hover {
+            color: #2563eb;                 /* 悬停变蓝 */
+        }
+    </style>
+</head>
+<body>
+    <div class="two">
+        <h2 class="three">山水之间旅游</h2>
+        <h3 class="four">用户注册</h3>
+        <form id="registerForm">
+            <input type="text" placeholder="请输入账号" class="five" name="username" id="username" required>
+            <input type="password" placeholder="请输入密码" class="six" name="password" id="password" required>
+            <input type="password" placeholder="确认密码" class="seven" name="confirm-password" id="confirmPassword" required>
+            <!-- <input type="submit" value="注册" class="w-full bg-blue-600 text-white p-3 rounded"> -->
+            <input type="submit" value="注册" class="eight">
+        </form>
+        <script>
+            // 注册表单提交处理
+            document.getElementById('registerForm').addEventListener('submit', function(e) {
+                e.preventDefault(); // 阻止默认提交
+                
+                const username = document.getElementById('username').value;
+                const password = document.getElementById('password').value;
+                const confirmPassword = document.getElementById('confirmPassword').value;
+                
+                // 验证两次密码是否一致
+                if (password !== confirmPassword) {
+                    alert('两次输入的密码不一致！');
+                    return;
+                }
+                
+                // 简单验证
+                if (username && password) {
+                    // 保存用户信息到 localStorage（模拟注册）
+                    localStorage.setItem('registeredUsername', username);
+                    localStorage.setItem('registeredPassword', password);
+                    
+                    alert('注册成功！请登录');
+                    // 跳转到登录页面
+                    window.location.href = 'login.html';
+                }
+            });
+        </script>
+        <p class="login">
+            已有账号？<a href="login.html" class="zhuce">去登录</a>
+        </p>
+        <p class="back-link">
+            <a href="index.html" class="home-link">← 返回首页</a>
+        </p>
+    </div>
+</body>
+</html>

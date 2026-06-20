@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>风景图片展示</title>
+
+    <style>
+        /* ========== 第0部分：全局重置 ==========
+           作用：清除浏览器默认样式，让所有元素从零开始 */
+        * {
+            margin: 0;                    /* 清除所有元素的外边距 */
+            padding: 0;                   /* 清除所有元素的内边距 */
+            box-sizing: border-box;       /* 盒模型：padding和border算在width内，不额外占用空间 */
+        }
+
+        /* body：页面的主体，控制整体背景和字体 */
+        body {
+            background-color: #f5f5f5;     /* 背景色：浅灰色（#f5f5f5 是一种很淡的灰色）*/
+            font-family: "Microsoft YaHei", Arial, sans-serif;  /* 字体：微软雅黑，没有就用Arial，还没有就用系统默认无衬线字体 */
+        }
+
+        /* a 标签：超链接的默认样式 */
+        a {
+            text-decoration: none;         /* 去掉链接下面的下划线 */
+            color: inherit;                /* 文字颜色继承父元素的颜色 */
+        }
+
+        /* button 标签：按钮的默认样式 */
+        button {
+            font-family: inherit;          /* 字体继承父元素（否则按钮会用系统默认字体）*/
+        }
+
+
+        /* ========== 第1部分：导航栏 ========== */
+
+        /* .nav-bar：最外层导航栏容器 */
+        .nav-bar {
+            width: 100%;                  /* 宽度：占满父容器的100%宽度 */
+            height: 64px;                 /* 高度：64像素（固定高度）*/
+            background-color: #ffffff;     /* 背景色：白色 */
+            border-bottom: 1px solid #e5e5e5;  /* 底部边框：1像素实线，浅灰色（替代阴影效果）*/
+            position: sticky;             /* 定位方式：粘性定位（滚动时固定在顶部）*/
+            top: 0;                       /* 距离顶部0像素（粘性定位的位置参考点）*/
+            z-index: 100;                 /* 层级：100（数字越大越在上面，确保导航栏不被其他元素遮挡）*/
+        }
+
+        /* .nav-inner：导航栏内部容器，限制最大宽度并居中 */
+        .nav-inner {
+            max-width: 1200px;            /* 最大宽度：1200像素（内容不会超过这个宽度）*/
+            height: 100%;                 /* 高度：100%（继承父元素的64px高度）*/
+            margin: 0 auto;               /* 外边距：上下为0，左右自动（实现水平居中）*/
+            padding: 0 20px;              /* 内边距：上下为0，左右各20px（内容不贴边）*/
+            line-height: 64px;            /* 行高：64像素（= 导航栏高度，让文字垂直居中的技巧）*/
+        }
+
+        /* .nav-left：左侧导航区域（首页、商城链接）*/
+        .nav-left {
+            float: left;                 /* 浮动：向左浮动（元素靠左排列，后面的内容会绕到右边）*/
+        }
+
+        /* .nav-link：单个导航链接 */
+        .nav-link {
+            display: inline-block;       /* 显示方式：行内块元素（可以设置宽高，但不会独占一行）*/
+            padding: 0 14px;             /* 内边距：上下0，左右各14px（点击区域更大）*/
+            font-size: 14px;             /* 字号：14像素 */
+            color: #555;                 /* 文字颜色：深灰色（#555 比纯黑柔和）*/
+            line-height: normal;         /* 行高：恢复正常（覆盖父元素的64px行高）*/
+            vertical-align: middle;      /* 垂直对齐：中间对齐（配合 inline-block 使用）*/
+        }
+
+        /* .nav-link 鼠标悬停时的样式 */
+        .nav-link:hover {
+            background-color: #f0f0f0;   /* 背景色变为浅灰色（鼠标放上去有反馈）*/
+            color: #2563eb;              /* 文字颜色变为蓝色 */
+        }
+
+        /* .icon：导航链接里的 emoji 图标 */
+        .nav-link .icon {
+            margin-right: 6px;           /* 右边距：6px（图标和文字之间的间距）*/
+            font-size: 16px;             /* 字号：16px（emoji 稍微大一点）*/
+        }
+
+        /* .nav-center：中间搜索框区域 */
+        .nav-center {
+            float: left;                 /* 浮动：向左浮动（排在左侧导航后面）*/
+            margin-left: 25%;           /* 左边距：30px（和左侧导航保持距离）*/
+        }
+
+        /* .search-input：搜索输入框 */
+        .search-input {
+            width: 250px;                /* 宽度：250像素 */
+            height: 36px;                /* 高度：36像素 */
+            padding: 0 12px;             /* 内边距：上下0，左右12px（文字不贴边）*/
+            border: 1px solid #ddd;      /* 边框：1像素实线，浅灰色（#ddd 很淡的灰）*/
+            border-radius: 6px 0 0 6px;   /* 圆角：左上、左下6px圆角，右边是直角（和按钮拼接）*/
+            font-size: 14px;             /* 字号：14像素 */
+            vertical-align: middle;      /* 垂直对齐：中间对齐 */
+            outline: none;               /* 轮廓：无（去掉浏览器默认的蓝色聚焦框）*/
+        }
+
+        /* .search-btn：搜索按钮 */
+        .search-btn {
+            width: 40px;                 /* 宽度：40像素（正方形按钮）*/
+            height: 36px;                /* 高度：36px（和输入框一样高）*/
+            background-color: #2563eb;    /* 背景色：蓝色 */
+            color: white;                /* 文字颜色：白色 */
+            border: none;                 /* 边框：无（去掉按钮默认边框）*/
+            border-radius: 0 6px 6px 0;   /* 圆角：右上、右下6px圆角，左边是直角（和输入框拼接）*/
+            cursor: pointer;              /* 鼠标样式：手型（提示可点击）*/
+            font-size: 16px;             /* 字号：16px（emoji 搜索图标大小）*/
+            vertical-align: middle;      /* 垂直对齐：中间对齐 */
+        }
+
+        /* .search-btn 鼠标悬停时 */
+        .search-btn:hover {
+            background-color: #1d4ed8;    /* 背景色变深蓝（提示用户可交互）*/
+        }
+
+        /* .nav-right：右侧区域 */
+        .nav-right {
+            float: right;                /* 浮动：向右浮动（元素靠右排列）*/
+        }
+
+        /* .nav-right 里面的链接 */
+        .nav-right a {
+            font-size: 14px;             /* 字号：14像素 */
+            color: #555;                 /* 文字颜色：深灰色 */
+            line-height: normal;         /* 行高：恢复正常 */
+            vertical-align: middle;      /* 垂直对齐：中间对齐 */
+            margin-left: 12px;           /* 左边距：12px（按钮之间的间距）*/
+        }
+
+        /* .nav-right 里面的链接悬停效果 */
+        .nav-right a:hover {
+            color: #2563eb;              /* 文字颜色变蓝 */
+        }
+
+        /* 头像样式 */
+        .avatar {
+            display: none;               /* 默认隐藏 */
+            margin-left: 12px;
+            vertical-align: middle;
+        }
+
+        .avatar img {
+            width: 32px;                 /* 头像宽度 */
+            height: 32px;                /* 头像高度 */
+            border-radius: 50%;          /* 圆形头像 */
+            cursor: pointer;             /* 鼠标样式：手型 */
+        }
+
+        /* 清除浮动：::after 伪元素
+           作用：解决浮动导致父容器高度塌陷的问题 */
+        .nav-inner::after {
+            content: "";                  /* 内容：空字符串（伪元素必须有 content 才会显示）*/
+            display: block;               /* 显示方式：块级元素（占满一行）*/
+            clear: both;                 /* 清除浮动：both = 左右浮动都清除 */
+        }
+
+
+        /* ========== 第2部分：主内容区 ========== */
+
+        /* .main-content：页面主要内容的外层容器 */
+        .main-content {
+            max-width: 1200px;            /* 最大宽度：1200像素（限制内容区最大宽度）*/
+            margin: 40px auto;            /* 外边距：上下40px，左右自动（水平居中 + 上下留白）*/
+            padding: 0 20px;              /* 内边距：上下0，左右20px（内容不贴屏幕边缘）*/
+        }
+
+        /* .page-title：标题区域 */
+        .page-title {
+            text-align: center;           /* 文字对齐：居中 */
+            margin-bottom: 40px;           /* 下边距：40px（标题和卡片之间的距离）*/
+        }
+
+        /* .page-title 下面的 h1 主标题 */
+        .page-title h1 {
+            font-size: 30px;              /* 字号：30像素（大标题）*/
+            font-weight: bold;            /* 字体粗细：粗体（加粗）*/
+            color: #222;                  /* 文字颜色：深黑色（#222 接近纯黑但不刺眼）*/
+            margin-bottom: 10px;           /* 下边距：10px（主标题和副标题的距离）*/
+        }
+
+        /* .page-title 下面的 p 副标题/描述文字 */
+        .page-title p {
+            font-size: 15px;              /* 字号：15像素（比正文稍大一点）*/
+            color: #666;                  /* 文字颜色：中灰色（次要信息用浅色）*/
+            max-width: 600px;             /* 最大宽度：600px（限制文字太长不好读）*/
+            margin: 0 auto;               /* 外边距：上下0，左右自动（水平居中）*/
+            line-height: 1.6;             /* 行高：1.6倍（行间距适中，阅读舒适）*/
+        }
+
+
+        /* ========== 第3部分：卡片网格（用 float 浮动布局）========== */
+
+        /* .card-grid：卡片的容器 */
+        .card-grid {
+            overflow: hidden;             /* 溢出隐藏：隐藏超出容器的内容（同时清除子元素浮动的影响）*/
+        }
+
+        /* .card：单个卡片 */
+        .card {
+            float: left;                  /* 浮动：向左浮动（多个卡片横向排列）*/
+            width: 23%;                   /* 宽度：23%（约等于1/4，留出2%作为间距）*/
+            margin: 10px 1%;              /* 外边距：上下10px，左右各1%（卡片之间的间距）*/
+
+            background-color: #ffffff;    /* 背景色：白色（卡片底色）*/
+            border-radius: 12px;           /* 圆角：12像素（四个角都变圆）*/
+            overflow: hidden;             /* 溢出隐藏：超出部分隐藏（图片裁剪效果）*/
+            border: 1px solid #e5e5e5;    /* 边框：1像素实线浅灰色（替代阴影，更简单）*/
+        }
+
+        /* .card-img：卡片的图片容器 */
+        .card-img {
+            width: 100%;                  /* 宽度：100%（撑满卡片宽度）*/
+            height: 180px;                /* 高度：180px（固定高度，所有卡片图片一样高）*/
+            overflow: hidden;             /* 溢出隐藏：超出180px的部分裁剪掉（替代 object-fit: cover）*/
+        }
+
+        .card-img img:hover {
+            transform: scale(1.1);        /* 鼠标悬停时放大10% */
+            transition: transform 0.3s; /* 平滑过渡 */
+            opacity: 0.8;              /* 悬停时稍微透明 */
+        }
+
+        /* .card-img 里面的 img 图片标签 */
+        .card-img img {
+            width: 100%;                  /* 宽度：100%（填满容器）*/
+            height: auto;                 /* 高度：自动（按比例缩放，图片不变形）*/
+            min-height: 100%;             /* 最小高度：100%（确保图片至少填满容器高度）*/
+        }
+
+        /* .card-info：卡片的信息区域（标题+描述+底部）*/
+        .card-info {
+            padding: 15px;                /* 内边距：15px（内容和卡片边缘的距离）*/
+        }
+
+        /* .card-info 里面的 h3 卡片标题 */
+        .card-info h3 {
+            font-size: 17px;              /* 字号：17像素（卡片标题大小）*/
+            font-weight: 600;             /* 字体粗细：600（半粗体，介于 normal 和 bold 之间）*/
+            color: #222;                  /* 文字颜色：深黑色 */
+            margin-bottom: 8px;           /* 下边距：8px（标题和描述文字的距离）*/
+        }
+
+        /* .card-info 里面的 p 描述文字 */
+        .card-info p {
+            font-size: 13px;              /* 字号：13像素（小字，次要信息）*/
+            color: #777;                  /* 文字颜色：灰色（比正文更浅，表示次要）*/
+            line-height: 1.5;             /* 行高：1.5倍（行间距舒适）*/
+            margin-bottom: 12px;          /* 下边距：12px（描述和底部操作区的距离）*/
+        }
+
+        /* .card-bottom：卡片底部（地点 + 查看详情按钮）*/
+        .card-bottom {
+            overflow: hidden;             /* 溢出隐藏：清除内部的左右浮动 */
+        }
+
+        /* .location：地点标签 */
+        .location {
+            float: left;                 /* 浮动：向左浮动（地点靠左显示）*/
+            font-size: 13px;              /* 字号：13像素 */
+            color: #888;                  /* 文字颜色：浅灰色 */
+        }
+
+        /* .location 里的 emoji 图标 */
+        .location .icon {
+            color: #ef4444;              /* 颜色：红色（地图标记用红色醒目）*/
+            margin-right: 4px;            /* 右边距：4px（图标和文字间距）*/
+            font-size: 14px;             /* 字号：14px */
+        }
+
+        /* .detail-btn："查看详情"按钮 */
+        .detail-btn {
+            float: right;                /* 浮动：向右浮动（按钮靠右显示）*/
+            font-size: 13px;              /* 字号：13像素 */
+            color: #2563eb;              /* 文字颜色：蓝色（链接色，提示可点击）*/
+            cursor: pointer;              /* 鼠标样式：手型 */
+            background: none;             /* 背景：无（透明背景）*/
+            border: none;                 /* 边框：无（看起来像文字链接）*/
+        }
+
+        /* .detail-btn 鼠标悬停时 */
+        .detail-btn:hover {
+            color: red;              /* 文字颜色变深蓝（交互反馈）*/
+        }
+
+        /* .detail-btn 里的箭头 emoji */
+        .detail-btn .icon {
+            margin-left: 4px;            /* 左边距：4px（文字和箭头间距）*/
+            font-size: 12px;             /* 字号：12px（箭头稍小）*/
+        }
+
+
+        /* ========== 第4部分：页脚 ========== */
+
+        /* .footer：页脚区域 */
+        .footer {
+            margin-top: 50px;             /* 上边距：50px（和卡片区域的距离）*/
+            padding-top: 30px;            /* 上内边距：30px（页脚内容上方的空间）*/
+            border-top: 1px solid #e5e5e5; /* 顶部边框：分隔线 */
+            text-align: center;           /* 文字对齐：居中 */
+            clear: both;                 /* 清除浮动：清除上面卡片区域的浮动影响 */
+        }
+
+        /* .footer 里面的段落 */
+        .footer p {
+            font-size: 13px;              /* 字号：13px（页脚文字通常较小）*/
+            color: #999;                  /* 文字颜色：浅灰色（页脚信息不重要，用浅色弱化）*/
+            margin-bottom: 8px;           /* 下边距：8px（两行文字之间的距离）*/
+        }
+
+
+        /* ========== 第5部分：底部版权信息 ========== */
+
+        /* .copyright：版权声明区域 */
+        .copyright {
+            text-align: center;           /* 文字对齐：居中 */
+            padding: 20px 0;              /* 内边距：上下20px，左右0 */
+            border-top: 2px solid #ccc;   /* 顶部边框：2像素实线，灰色（较粗的分隔线）*/
+            margin-top: 20px;             /* 上边距：20px */
+        }
+
+        /* .copyright 里面的段落 */
+        .copyright p {
+            font-size: 14px;              /* 字号：14px */
+        }
+
+        /* .copyright 里的 span 标签（用于"版权"两个字）*/
+        .copyright span {
+            color: red;                   /* 文字颜色：红色（强调"版权"二字）*/
+        }
+
+        /* .copyright 里的 b 标签（用于"学生"两个字）*/
+        .copyright b {
+            font-weight: bold;            /* 字体粗细：粗体（强调"学生"）*/
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ==================== 导航栏 ==================== -->
+    <div class="nav-bar">
+        <div class="nav-inner">
+
+            <!-- 左侧：首页、商城 -->
+            <div class="nav-left">
+                <a href="456.html" class="nav-link">
+                    <span class="icon">🏠</span>首页
+                </a>
+                <a href="#" class="nav-link">
+                    <span class="icon">🛒</span>商城
+                </a>
+            </div>
+
+            <!-- 中间：搜索框 -->
+            <div class="nav-center">
+                <input type="text" class="search-input" placeholder="搜索你想去的地方...">
+                <button class="search-btn">
+                    🔍
+                </button>
+            </div>
+
+            <!-- 右侧 -->
+            <div class="nav-right">
+                <a href="login.html" id="loginBtn">登录</a>
+                <a href="register.html" id="registerBtn">注册</a>
+                <a href="#" id="userAvatar" class="avatar">
+                    <img src="images/to.webp" alt="头像">
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // 页面加载时检查登录状态
+        window.addEventListener('DOMContentLoaded', function() {
+            const isLoggedIn = localStorage.getItem('isLoggedIn');
+            const loginBtn = document.getElementById("loginBtn");
+            const registerBtn = document.getElementById("registerBtn");
+            const userAvatar = document.getElementById("userAvatar");
+
+            if (isLoggedIn === 'true') {
+                // 已登录：隐藏登录注册按钮，显示头像
+                loginBtn.style.display = 'none';
+                registerBtn.style.display = 'none';
+                userAvatar.style.display = 'inline-block';
+            } else {
+                // 未登录：显示登录注册按钮，隐藏头像
+                loginBtn.style.display = 'inline';
+                registerBtn.style.display = 'inline';
+                userAvatar.style.display = 'none';
+            }
+        });
+
+        // 点击头像跳转到个人中心
+document.getElementById("userAvatar").addEventListener('click', function(e) {
+    e.preventDefault();
+    window.location.href = 'zhanghao.html';
+});
+    </script>
+
+
+    <!-- ==================== 主内容区 ==================== -->
+    <div class="main-content">
+
+        <!-- 标题区域 -->
+        <div class="page-title">
+            <h1>精选旅游目的地</h1>
+            <p>探索世界各地的美丽风景，发现独特的文化和自然奇观</p>
+        </div>
+
+        <!-- 卡片网格 -->
+        <div class="card-grid">
+
+            <!-- 卡片1：山水画卷 -->
+            <div class="card">
+                <div class="card-img">
+                    <img src="https://qcloud.dpfile.com/pc/TrdZpLN1zkXDV4oN2FH98LdVnvHj694NKQu0_KA3ul4eYxZWRPQ7CJuw-PqyZBS4.jpg" alt="山水画卷">
+                </div>
+                <div class="card-info">
+                    <h3>山水画卷</h3>
+                    <p>感受大自然的鬼斧神工，体验山水相依的诗意美景</p>
+                    <div class="card-bottom">
+                        <span class="location">
+                            <span class="icon">📍</span>桂林
+                        </span>
+                        <a href="guilin.html">
+                        <button class="detail-btn">
+                            查看详情<span class="icon">→</span>
+                        </button>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 卡片2：海岛度假 -->
+            <div class="card">
+                <div class="card-img">
+                    <img src="https://picsum.photos/600/400?random=2" alt="海岛度假">
+                </div>
+                <div class="card-info">
+                    <h3>海岛度假</h3>
+                    <p>享受阳光沙滩海浪，放松身心的理想之地</p>
+                    <div class="card-bottom">
+                        <span class="location">
+                            <span class="icon">📍</span>三亚
+                        </span>
+                        <a href="sanya.html">
+                        <button class="detail-btn">
+                            查看详情<span class="icon">→</span>
+                        </button>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 卡片3：历史古迹 -->
+            <div class="card">
+                <div class="card-img">
+                    <img src="https://picsum.photos/600/400?random=3" alt="历史古迹">
+                </div>
+                <div class="card-info">
+                    <h3>历史古迹</h3>
+                    <p>穿越千年时光，探寻古代文明的历史印记</p>
+                    <div class="card-bottom">
+                        <span class="location">
+                            <span class="icon">📍</span>西安
+                        </span>
+                        <a href="xian.html">
+                        <button class="detail-btn">
+                            查看详情<span class="icon">→</span>
+                        </button>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 卡片4：雪域高原 -->
+            <div class="card">
+                <div class="card-img">
+                    <img src="https://picsum.photos/600/400?random=4" alt="雪域高原">
+                </div>
+                <div class="card-info">
+                    <h3>雪域高原</h3>
+                    <p>挑战极限高度，领略纯净雪山的独特魅力</p>
+                    <div class="card-bottom">
+                        <span class="location">
+                            <span class="icon">📍</span>拉萨
+                        </span>
+                        <a href="lasa.html">
+                        <button class="detail-btn">
+                            查看详情<span class="icon">→</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div><!-- /card-grid -->
+
+        <!-- 页脚 -->
+        <div class="footer">
+            <p>&copy; 2026 旅游风光展示平台. All rights reserved.</p>
+            <p>探索世界之美，记录旅途精彩</p>
+        </div>
+
+    </div><!-- /main-content -->
+
+    <!-- 底部版权 -->
+    <div class="copyright">
+        <p><span>版权</span>归<b>学生</b>所有</p>
+    </div>
+
+</body>
+</html>

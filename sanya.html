@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>三亚 - 海岛度假 | 旅游风光</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50">
+    <!-- 导航栏 -->
+    <nav class="bg-white shadow-md sticky top-0 z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <a href="456.html" class="navbar-link px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-blue-600 transition duration-200">
+                        <i class="fas fa-home mr-2"></i>首页
+                    </a>
+                    <a href="#" class="navbar-link ml-4 px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-blue-600 transition duration-200">
+                        <i class="fas fa-store mr-2"></i>商城
+                    </a>
+                </div>
+                <div class="flex items-center w-full max-w-md mx-4">
+                    <input type="text" placeholder="搜索你想去的地方..." class="w-full px-4 py-2 border border-gray-300 rounded-l-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <button class="bg-blue-600 text-white px-4 py-2 rounded-r-lg hover:bg-blue-700">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+                <div class="flex items-center space-x-3">
+                    <a href="login.html" id="loginBtn" class="px-4 py-2 text-sm font-medium text-blue-600 hover:bg-blue-50 rounded-md transition duration-200">登录</a>
+                    <a href="register.html" id="registerBtn" class="px-4 py-2 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-md transition duration-200">注册</a>
+                    <a href="#" id="userAvatar" class="hidden ml-3">
+                        <img src="images/to.webp" alt="头像" class="w-8 h-8 rounded-full cursor-pointer">
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <script>
+        // 页面加载时检查登录状态
+        window.addEventListener('DOMContentLoaded', function() {
+            const isLoggedIn = localStorage.getItem('isLoggedIn');
+            const loginBtn = document.getElementById("loginBtn");
+            const registerBtn = document.getElementById("registerBtn");
+            const userAvatar = document.getElementById("userAvatar");
+
+            if (isLoggedIn === 'true') {
+                // 已登录：隐藏登录注册按钮，显示头像
+                loginBtn.style.display = 'none';
+                registerBtn.style.display = 'none';
+                userAvatar.classList.remove('hidden');
+                userAvatar.classList.add('inline-block');
+            } else {
+                // 未登录：显示登录注册按钮，隐藏头像
+                loginBtn.style.display = 'inline';
+                registerBtn.style.display = 'inline';
+                userAvatar.classList.add('hidden');
+            }
+        });
+
+        // 点击头像跳转到个人中心
+document.getElementById("userAvatar").addEventListener('click', function(e) {
+    e.preventDefault();
+    window.location.href = 'zhanghao.html';
+});
+    </script>
+
+    <!-- Hero 大图区 -->
+    <div class="relative h-[400px] md:h-[500px] overflow-hidden">
+        <img src="https://picsum.photos/seed/sanya-hero/1600/900" alt="三亚海滩" class="w-full h-full object-cover">
+        <div class="absolute inset-0 bg-black bg-opacity-40 flex flex-col items-center justify-center text-white">
+            <h1 class="text-5xl md:text-6xl font-bold mb-4">三亚</h1>
+            <p class="text-xl md:text-2xl font-light">热带天堂 · 浪漫天涯</p>
+            <div class="mt-6 flex items-center space-x-2 text-sm">
+                <span class="bg-white bg-opacity-20 px-4 py-1 rounded-full">亚龙湾</span>
+                <span class="bg-white bg-opacity-20 px-4 py-1 rounded-full">天涯海角</span>
+                <span class="bg-white bg-opacity-20 px-4 py-1 rounded-full">南山寺</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 内容区 -->
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+        <!-- 简介 -->
+        <div class="text-center mb-12">
+            <h2 class="text-3xl font-bold text-gray-900 mb-4">走进三亚</h2>
+            <p class="text-gray-600 max-w-3xl mx-auto leading-relaxed">
+                三亚，位于海南岛最南端，是中国唯一的热带滨海旅游城市。拥有得天独厚的热带风光、
+                洁白细腻的沙滩、清澈湛蓝的海水，被誉为"东方夏威夷"。年平均气温25.4℃，
+                是避寒度假、潜水冲浪的绝佳目的地。
+            </p>
+        </div>
+
+        <!-- 景点 1：亚龙湾 -->
+        <div class="flex flex-col md:flex-row items-center gap-8 mb-16">
+            <div class="md:w-1/2">
+                <img src="https://picsum.photos/seed/sanya-yalong/800/500" alt="亚龙湾" class="w-full h-72 object-cover rounded-xl shadow-lg">
+            </div>
+            <div class="md:w-1/2">
+                <h3 class="text-2xl font-bold text-gray-900 mb-3">
+                    <i class="fas fa-umbrella-beach text-yellow-500 mr-2"></i>亚龙湾
+                </h3>
+                <p class="text-gray-600 leading-relaxed mb-4">
+                    亚龙湾被誉为"天下第一湾"，拥有7公里长的银白色沙滩。沙滩平缓宽阔、沙粒洁白细腻、
+                    海水清澈见底，是游泳、潜水和各类水上运动的理想场所。周边汇集了众多高端度假酒店，
+                    也是观赏日出的绝佳地点。
+                </p>
+                <div class="flex flex-wrap gap-2">
+                    <span class="bg-blue-100 text-blue-700 text-xs px-3 py-1 rounded-full">⭐ 必游景点</span>
+                    <span class="bg-cyan-100 text-cyan-700 text-xs px-3 py-1 rounded-full">🏊 游泳圣地</span>
+                    <span class="bg-orange-100 text-orange-700 text-xs px-3 py-1 rounded-full">🤿 潜水推荐</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 景点 2：天涯海角 -->
+        <div class="flex flex-col md:flex-row-reverse items-center gap-8 mb-16">
+            <div class="md:w-1/2">
+                <img src="https://picsum.photos/seed/sanya-tianya/800/500" alt="天涯海角" class="w-full h-72 object-cover rounded-xl shadow-lg">
+            </div>
+            <div class="md:w-1/2">
+                <h3 class="text-2xl font-bold text-gray-900 mb-3">
+                    <i class="fas fa-monument text-red-500 mr-2"></i>天涯海角
+                </h3>
+                <p class="text-gray-600 leading-relaxed mb-4">
+                    天涯海角是三亚最具代表性的文化地标，刻有"天涯"、"海角"等摩崖石刻的巨石
+                    屹立于海滩之上。这里碧海蓝天、奇石林立，承载着"天涯海角"的美好寓意，
+                    是情侣打卡的浪漫圣地。景区还有历史名人雕塑园、婚礼殿堂等设施。
+                </p>
+                <div class="flex flex-wrap gap-2">
+                    <span class="bg-blue-100 text-blue-700 text-xs px-3 py-1 rounded-full">⭐ 必游景点</span>
+                    <span class="bg-pink-100 text-pink-700 text-xs px-3 py-1 rounded-full">💑 浪漫打卡</span>
+                    <span class="bg-gray-100 text-gray-700 text-xs px-3 py-1 rounded-full">📜 文化地标</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 景点 3：南山文化旅游区 -->
+        <div class="flex flex-col md:flex-row items-center gap-8 mb-16">
+            <div class="md:w-1/2">
+                <img src="https://picsum.photos/seed/sanya-nanshan/800/500" alt="南山寺" class="w-full h-72 object-cover rounded-xl shadow-lg">
+            </div>
+            <div class="md:w-1/2">
+                <h3 class="text-2xl font-bold text-gray-900 mb-3">
+                    <i class="fas fa-dharmachakra text-amber-600 mr-2"></i>南山文化旅游区
+                </h3>
+                <p class="text-gray-600 leading-relaxed mb-4">
+                    南山文化旅游区是一座融合佛教文化、园林艺术与海洋风光的大型文化旅游景区。
+                    最引人注目的是高达108米的南山海上观音圣像，三面环海、巍峨壮观。景区内
+                    还有南山寺、三十三观音堂、天竺圣迹等景点，是祈福观光的理想去处。
+                </p>
+                <div class="flex flex-wrap gap-2">
+                    <span class="bg-blue-100 text-blue-700 text-xs px-3 py-1 rounded-full">⭐ 必游景点</span>
+                    <span class="bg-amber-100 text-amber-700 text-xs px-3 py-1 rounded-full">🙏 祈福圣地</span>
+                    <span class="bg-green-100 text-green-700 text-xs px-3 py-1 rounded-full">🌴 园林胜景</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 旅行小贴士 -->
+        <div class="bg-blue-50 rounded-xl p-8 mb-8">
+            <h3 class="text-xl font-bold text-gray-900 mb-4">
+                <i class="fas fa-lightbulb text-yellow-500 mr-2"></i>旅行小贴士
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm text-gray-600">
+                <div class="flex items-start space-x-2">
+                    <i class="fas fa-calendar-alt text-blue-500 mt-1"></i>
+                    <span><strong>最佳季节：</strong>10月至次年4月，冬季温暖避寒首选</span>
+                </div>
+                <div class="flex items-start space-x-2">
+                    <i class="fas fa-utensils text-blue-500 mt-1"></i>
+                    <span><strong>特色美食：</strong>海鲜大餐、椰子鸡、清补凉、海南粉</span>
+                </div>
+                <div class="flex items-start space-x-2">
+                    <i class="fas fa-clock text-blue-500 mt-1"></i>
+                    <span><strong>建议游玩：</strong>4-5天，亚龙湾2天+南山天涯海角1天+蜈支洲岛1天</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 返回首页 -->
+        <div class="text-center">
+            <a href="index.html" class="inline-flex items-center text-blue-600 hover:text-blue-800 font-medium">
+                <i class="fas fa-arrow-left mr-2"></i> 返回首页
+            </a>
+        </div>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="mt-12 pt-8 pb-4 border-t border-gray-200">
+        <div class="text-center text-gray-500 text-sm">
+            <p>© 2026 旅游风光展示平台. All rights reserved.</p>
+            <p class="mt-2">探索世界之美，记录旅途精彩</p>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>山水之间旅游网站</title>
+  <style>
+    /* 全局重置 */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    /* 背景 */
+    body {
+      /* background: url("https://picsum.photos/id/1036/1920/1080") no-repeat center center fixed; */
+      background-size: cover;
+      font-family: "微软雅黑", sans-serif;
+      
+    }
+
+    /* 顶部导航栏（header） */
+    header {
+      position: fixed;
+      width: 100%;
+      background: #4188e4;
+      padding: 12px;
+      text-align: center;
+      height: auto;
+      z-index: 1000;        /* 确保导航栏在最上层 */
+      border-radius: 5px ;
+    }
+    header a {
+      color: white;
+      text-decoration: none;
+      margin: 0 12px;
+      font-size: 16px;
+    }
+    header a:hover {
+      color: #ffeb3b;
+    }
+
+    .one, .two {
+      margin: 0 12px;
+      float: right;
+    }
+
+    .avatar{
+      display: none;
+      float: right;
+      margin: 0 12px;
+    }
+
+    .avatar img{
+      display: block;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+    }
+
+    /* banner 轮播图 */
+    .banner {
+      width: 100%;
+      margin-bottom: 20px;
+      padding-top: 5%;        /* 给导航栏留出空间 */
+      position: relative;
+      overflow: hidden;
+    }
+
+    .slider {
+      position: relative;
+      width: 100%;
+      height: 500px;
+    }
+
+    .slide {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      transition: opacity 1s ease-in-out;
+    }
+
+    .slide.active {
+      opacity: 1;
+    }
+
+    .slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 6px;
+    }
+
+    /* 轮播图指示器 */
+    .dots {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 10px;
+      z-index: 10;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background-color: rgba(255, 255, 255, 0.5);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .dot.active {
+      background-color: #fff;
+      transform: scale(1.2);
+    }
+
+    /* 左右箭头 */
+    .arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background-color: rgba(0, 0, 0, 0.5);
+      color: white;
+      padding: 15px 10px;
+      font-size: 24px;
+      cursor: pointer;
+      z-index: 10;
+      transition: background-color 0.3s;
+      border: none;
+      outline: none;
+    }
+
+    .arrow:hover {
+      background-color: rgba(0, 0, 0, 0.8);
+    }
+
+    .arrow-left {
+      left: 10px;
+    }
+
+    .arrow-right {
+      right: 10px;
+    }
+
+    /* 主体容器 */
+    .container {
+      display: flex;
+      margin: 15px;
+    }
+
+    /* 侧边栏（aside/sidebar） */
+    .aside {
+      width: 280px;
+      background: white;
+      padding: 15px;
+      border-radius: 6px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    .aside h3 {
+      margin-bottom: 15px;
+      font-size: 16px;
+    }
+    .aside p {
+      margin: 10px 0;
+    }
+    .aside a {
+      color: #4188e4;
+      text-decoration: none;
+    }
+    .aside a:hover {
+      color: #ff5722;
+    }
+
+    /* 旅游攻略图片容器 */
+    .strategy-img-box {
+      position: relative;        /* 相对定位，作为文字的定位基准 */
+      width: 100%;
+      max-width: 200px;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .strategy-img-box img {
+      width: 100%;
+      height: auto;
+      border-radius: 6px;
+      display: block;
+    }
+
+    /* 图片上的文字 */
+    .strategy-text {
+      position: absolute;        /* 绝对定位 */
+      bottom: 0;                 /* 贴底部 */
+      left: 0;
+      width: 100%;
+      padding: 8px;
+      background-color: rgba(0, 0, 0, 0.6);  /* 半透明黑色背景 */
+      color: white;
+      font-size: 13px;
+      text-align: center;
+      border-radius: 0 0 6px 6px;  /* 底部圆角 */
+    }
+
+    /* 主内容区（main） */
+    .main {
+      flex: 1;
+      margin-left: 20px;
+      background: white;
+      padding: 20px;
+      border-radius: 6px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .main_one, .main_two, .main_three, .main_four, .main_five {
+      margin-bottom: 40px;
+    }
+
+    /* 四大特色卡片 */
+    .feature-card {
+      width: 22%;
+      margin-right: 4%;
+      float: left;
+      text-align: center;
+      padding: 20px 10px;
+      background: #f9f9f9;
+      border-radius: 6px;
+      transition: all 0.3s;
+    }
+
+    /* 最后一个卡片不需要右边距 */
+    .feature-card:last-child {
+      margin-right: 0;
+    }
+
+    /* 鼠标悬停效果 */
+    .feature-card:hover {
+      background: #e8f4fd;
+      transform: translateY(-5px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    /* 图标样式 */
+    .feature-icon {
+      font-size: 36px;
+      margin-bottom: 10px;
+    }
+
+    /* 标题样式 */
+    .feature-title {
+      font-size: 16px;
+      font-weight: bold;
+      color: #333;
+      margin-bottom: 5px;
+    }
+
+    /* 描述文字 */
+    .feature-desc {
+      font-size: 13px;
+      color: #666;
+    }
+
+    .main h2 {
+      margin-bottom: 15px;
+      color: #333;
+    }
+    .main p {
+      margin: 8px 0;
+      line-height: 1.6;
+    }
+
+    .main_two h3{
+      margin-bottom: 15px;
+      color: #333;
+    }
+
+    .flex1, .flex2, .flex3, .flex4{
+      width: 22%;     /*父容器为一个框框，为图片添加内容*/
+      margin-right: 4%;
+      float: left;
+      text-align: center;
+    }
+
+    /* 最后一个元素不需要右边距 */
+    .flex4 {
+      margin-right: 0;
+    }
+
+    /* 统一图片样式 */
+    .flex1 img, .flex2 img, .flex3 img, .flex4 img{
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    /* 图片描述文字 */
+    .flex1 p, .flex2 p, .flex3 p, .flex4 p{
+      margin-top: 10px;
+      font-size: 14px;
+      color: #555;
+    }
+
+    /* 景点卡片链接样式 */
+    .flex1 a, .flex2 a, .flex3 a, .flex4 a{
+      text-decoration: none;     /* 去掉下划线 */
+      color: inherit;            /* 继承父元素颜色 */
+      display: block;            /* 显示为块级元素，整个区域可点击 */
+    }
+
+    /* 鼠标悬停效果 */
+    .flex1 a:hover, .flex2 a:hover, .flex3 a:hover, .flex4 a:hover{
+      opacity: 0.8;              /* 悬停时稍微透明 */
+    }
+
+    /* 悬停时图片效果 */
+    .flex1 a:hover img, .flex2 a:hover img, .flex3 a:hover img, .flex4 a:hover img{
+      transform: scale(1.05);    /* 图片稍微放大 */
+      transition: transform 0.3s; /* 平滑过渡 */
+    }
+
+    /* 底部版权（footer） */
+    footer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background: white;
+      text-align: center;
+      padding: 10px;
+      color: blue;
+      font-size: 14px;
+    }
+
+    /* 定义列表缩进 */
+    dl {
+      margin: 10px 0;
+    }
+    dt {
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+    dd {
+      margin-left: 20px;  /* 实现缩进效果 */
+      margin-bottom: 3px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. 顶部导航栏（对应老师黑板的header） -->
+  <header>
+    <nav>
+    <a href="456.html">首页</a> | 
+    <a href="index.html" target="_blank">文章</a> | 
+    <a href="#">关于</a> | 
+    <a href="#">联系</a>
+
+    <a href="login.html" class="one" id="loginBtn">
+        登录
+    </a>
+    <a href="register.html" class="two">
+        注册
+    </a>
+    <a href="#" id="userAvatar" class="avatar"><img src="images/to.webp" alt="头像"></a>
+    </nav>    
+    <script>
+      // 页面加载时检查登录状态
+      window.addEventListener('DOMContentLoaded', function() {
+        const isLoggedIn = localStorage.getItem('isLoggedIn');
+        const loginBtn = document.getElementById("loginBtn");
+        const registerBtn = document.querySelector(".two");
+        const userAvatar = document.getElementById("userAvatar");
+
+        if (isLoggedIn === 'true') {
+          // 已登录：隐藏登录注册按钮，显示头像
+          loginBtn.style.display = 'none';
+          registerBtn.style.display = 'none';
+          userAvatar.style.display = 'block';
+        } else {
+          // 未登录：显示登录注册按钮，隐藏头像
+          loginBtn.style.display = 'inline';
+          registerBtn.style.display = 'inline';
+          userAvatar.style.display = 'none';
+        }
+      });
+
+      // 点击头像跳转到个人中心
+      document.getElementById("userAvatar").addEventListener('click', function(e) {
+        e.preventDefault();
+        window.location.href = 'zhanghao.html';
+      });
+    </script>
+
+  </header>
+
+  <!-- 2. 主体容器（sidebar + main） -->
+   <div class="banner">
+    <div class="slider">
+      <!-- 轮播图片 -->
+      <div class="slide active">
+        <img src="images/桂林.jpg" alt="桂林山水">
+      </div>
+      <div class="slide">
+        <img src="images/三亚.jpg" alt="三亚海岛">
+      </div>
+      <div class="slide">
+        <img src="images/拉萨.jpg" alt="拉萨高原">
+      </div>
+      <div class="slide">
+        <img src="images/西安1.jpeg" alt="西安古迹">
+      </div>
+
+      <!-- 左右箭头 -->
+      <button class="arrow arrow-left">&#10094;</button>
+      <button class="arrow arrow-right">&#10095;</button>
+
+      <!-- 指示器 -->
+      <div class="dots">
+        <span class="dot active"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+      </div>
+    </div>
+
+    <script>
+      // 轮播图功能
+      const slides = document.querySelectorAll('.slide');
+      const dots = document.querySelectorAll('.dot');
+      const arrowLeft = document.querySelector('.arrow-left');
+      const arrowRight = document.querySelector('.arrow-right');
+      let currentSlide = 0;
+
+      // 切换到指定幻灯片
+      function goToSlide(index) {
+        // 移除所有active类
+        slides.forEach(slide => slide.classList.remove('active'));
+        dots.forEach(dot => dot.classList.remove('active'));
+
+        // 添加active类到当前幻灯片
+        slides[index].classList.add('active');
+        dots[index].classList.add('active');
+
+        currentSlide = index;
+      }
+
+      // 下一张
+      function nextSlide() {
+        let next = (currentSlide + 1) % slides.length;
+        goToSlide(next);
+      }
+
+      // 上一张
+      function prevSlide() {
+        let prev = (currentSlide - 1 + slides.length) % slides.length;
+        goToSlide(prev);
+      }
+
+      // 箭头点击事件
+      arrowRight.addEventListener('click', nextSlide);
+      arrowLeft.addEventListener('click', prevSlide);
+
+      // 指示器点击事件
+      dots.forEach((dot, index) => {
+        dot.addEventListener('click', () => {
+          goToSlide(index);
+          resetTimer();
+        });
+      });
+
+      // 自动播放
+      let timer = setInterval(nextSlide, 3000);
+
+      // 重置定时器
+      function resetTimer() {
+        clearInterval(timer);
+        timer = setInterval(nextSlide, 2000);
+      }
+
+      // 鼠标悬停暂停
+      const slider = document.querySelector('.slider');
+      slider.addEventListener('mouseenter', () => clearInterval(timer));
+      slider.addEventListener('mouseleave', () => {
+        timer = setInterval(nextSlide, 3000);
+      });
+    </script>
+   </div>
+  <div class="container">
+    <!-- 左侧边栏（sidebar） -->
+    <div class="aside">
+      <h3>侧边菜单</h3>
+      <p>
+        <dl>
+          <dt>热门景点</dt>
+            <dd><a href="guilin.html">桂林山水</a></dd>
+            <dd><a href="sanya.html">三亚海岛</a></dd>
+            <dd><a href="xian.html">西安古迹</a></dd>
+            <dd><a href="lasa.html">拉萨高原</a></dd>
+        </dl> 
+      </p>
+      <p>
+        <dl>
+          <dt>旅游攻略</dt>
+            <dd>
+              <a href="#" class="strategy-img-box">
+                <img src="images/ce.webp" alt="旅游攻略">
+              </a>
+            </dd>
+            <dd><a href="#">出行指南</a></dd>
+            <dd>
+              <a href="#" class="strategy-img-box">
+                <img src="images/cexian.jpg" alt="住宿推荐">
+              </a>
+            </dd>
+            <dd><a href="#">住宿推荐</a></dd>
+            <dd>
+              <a href="#" class="strategy-img-box">
+                <img src="images/cemeishi.webp" alt="美食推荐">
+              </a>
+            </dd>
+            <dd><a href="#">美食推荐</a></dd>
+        </dl>
+      </p>
+      <p>
+        <dl>
+          <dt>联系我们</dt>
+            <dd><a href="#">客服热线</a></dd>
+            <dd><a href="#">在线咨询</a></dd>
+        </dl> 
+      </p>
+      <!-- <p><a href="#">菜单4</a></p> -->
+    </div>
+
+    <!-- 右侧主内容区（main） -->
+    <main class="main">
+      <div class="main_one">
+        <h2>🎉 山水之间旅游欢迎你</h2>
+        <p>探索中国最美的山水风景，发现自然与人文的完美融合</p>
+
+        <!-- 四大特色卡片 -->
+        <div class="feature-card">
+          <div class="feature-icon">🏔️</div>
+          <div class="feature-title">精选景点</div>
+          <div class="feature-desc">实地考察<br>品质保证</div>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🗺️</div>
+          <div class="feature-title">专业攻略</div>
+          <div class="feature-desc">一站式<br>全方位</div>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">💰</div>
+          <div class="feature-title">超值优惠</div>
+          <div class="feature-desc">性价比高<br>省钱省心</div>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">⭐</div>
+          <div class="feature-title">真实评价</div>
+          <div class="feature-desc">游客反馈<br>值得信赖</div>
+        </div>
+      </div>
+      <div class="main_two">
+        <h3>精选景点推荐</h3>
+          <div class="flex1">
+            <a href="guilin.html" title="桂林山水">
+            <img src="images\桂林.jpg" alt="桂林山水">
+            <p>桂林山水 - 山青水秀，甲天下</p>
+            </a>
+          </div>
+          <div class="flex2">
+            <a href="sanya.html" title="三亚海岛">
+            <img src="images\三亚.jpg" alt="三亚海岛">
+            <p>三亚海岛 - 阳光沙滩，度假天堂</p>
+            </a>
+          </div>
+          <div class="flex3">
+            <a href="xiang.html" title="西安古迹">
+            <img src="images\西安1.jpeg" alt="西安古迹">
+            <p>西安古迹 - 千年古都，历史印记</p>
+            </a>
+          </div>
+          <div class="flex4">
+            <a href="lasa.html" title="拉萨高原">
+            <img src="images\拉萨.jpg" alt="拉萨高原">
+            <p>拉萨高原 - 雪域圣地，心灵净土</p>
+            </a>
+          </div>
+      </div>
+      <div class="main_three">
+        <h3>为什么选择我们</h3>
+        <p>精选景点 - 每个景点都经过实地考察</p>
+        <p>详细攻略 - 提供完整的出行指南</p>
+        <p>真实评价 - 来自游客的真实反馈</p>
+      </div>
+
+      <div class="main_four">
+        <h3>关于我们</h3>
+        <p>山水之间旅游网成立于2026年，致力于为每一位旅行者提供最优质的旅游服务。</p>
+        <p>我们拥有专业的旅游团队，深耕中国旅游市场多年，足迹遍布全国各地。</p>
+      </div>
+
+      <div class="main_five">
+        <h3>网站介绍</h3>
+        <p>本网站是一个综合性的旅游信息平台，汇集了国内最热门的旅游景点信息。</p>
+        <p>提供景点介绍、旅游攻略、住宿推荐、美食指南等一站式服务，让您的旅途更加轻松愉快。</p>
+      </div>
+
+    </main>
+
+  <!-- 3. 底部版权（footer） -->
+  <footer>
+    © 2026 山水之间旅游网 | 版权归学生所有
+  </footer>
+
+</body>
+</html>

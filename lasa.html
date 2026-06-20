@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>拉萨 - 雪域高原 | 旅游风光</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50">
+    <!-- 导航栏 -->
+    <nav class="bg-white shadow-md sticky top-0 z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <a href="456.html" class="navbar-link px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-blue-600 transition duration-200">
+                        <i class="fas fa-home mr-2"></i>首页
+                    </a>
+                    <a href="#" class="navbar-link ml-4 px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-blue-600 transition duration-200">
+                        <i class="fas fa-store mr-2"></i>商城
+                    </a>
+                </div>
+                <div class="flex items-center w-full max-w-md mx-4">
+                    <input type="text" placeholder="搜索你想去的地方..." class="w-full px-4 py-2 border border-gray-300 rounded-l-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <button class="bg-blue-600 text-white px-4 py-2 rounded-r-lg hover:bg-blue-700">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+                <div class="flex items-center space-x-3">
+                    <a href="login.html" id="loginBtn" class="px-4 py-2 text-sm font-medium text-blue-600 hover:bg-blue-50 rounded-md transition duration-200">登录</a>
+                    <a href="register.html" id="registerBtn" class="px-4 py-2 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-md transition duration-200">注册</a>
+                    <a href="#" id="userAvatar" class="hidden ml-3">
+                        <img src="images/to.webp" alt="头像" class="w-8 h-8 rounded-full cursor-pointer">
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <script>
+        // 页面加载时检查登录状态
+        window.addEventListener('DOMContentLoaded', function() {
+            const isLoggedIn = localStorage.getItem('isLoggedIn');
+            const loginBtn = document.getElementById("loginBtn");
+            const registerBtn = document.getElementById("registerBtn");
+            const userAvatar = document.getElementById("userAvatar");
+
+            if (isLoggedIn === 'true') {
+                // 已登录：隐藏登录注册按钮，显示头像
+                loginBtn.style.display = 'none';
+                registerBtn.style.display = 'none';
+                userAvatar.classList.remove('hidden');
+                userAvatar.classList.add('inline-block');
+            } else {
+                // 未登录：显示登录注册按钮，隐藏头像
+                loginBtn.style.display = 'inline';
+                registerBtn.style.display = 'inline';
+                userAvatar.classList.add('hidden');
+            }
+        });
+
+        // 点击头像跳转到个人中心
+document.getElementById("userAvatar").addEventListener('click', function(e) {
+    e.preventDefault();
+    window.location.href = 'zhanghao.html';
+});
+    </script>
+
+    <!-- Hero 大图区 -->
+    <div class="relative h-[400px] md:h-[500px] overflow-hidden">
+        <img src="https://picsum.photos/seed/lasa-hero/1600/900" alt="拉萨雪山" class="w-full h-full object-cover">
+        <div class="absolute inset-0 bg-black bg-opacity-40 flex flex-col items-center justify-center text-white">
+            <h1 class="text-5xl md:text-6xl font-bold mb-4">拉萨</h1>
+            <p class="text-xl md:text-2xl font-light">日光之城 · 心灵净土</p>
+            <div class="mt-6 flex items-center space-x-2 text-sm">
+                <span class="bg-white bg-opacity-20 px-4 py-1 rounded-full">布达拉宫</span>
+                <span class="bg-white bg-opacity-20 px-4 py-1 rounded-full">纳木错</span>
+                <span class="bg-white bg-opacity-20 px-4 py-1 rounded-full">大昭寺</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 内容区 -->
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+        <!-- 简介 -->
+        <div class="text-center mb-12">
+            <h2 class="text-3xl font-bold text-gray-900 mb-4">走进拉萨</h2>
+            <p class="text-gray-600 max-w-3xl mx-auto leading-relaxed">
+                拉萨，西藏自治区的首府，海拔3650米，是世界上海拔最高的城市之一。这里全年
+                日照充足，素有"日光之城"的美誉。布达拉宫的金顶在阳光下熠熠生辉，大昭寺前
+                的千年叩拜诉说着信仰的力量。拉萨是无数旅行者心中的圣地，是离天堂最近的地方。
+            </p>
+        </div>
+
+        <!-- 景点 1：布达拉宫 -->
+        <div class="flex flex-col md:flex-row items-center gap-8 mb-16">
+            <div class="md:w-1/2">
+                <img src="https://picsum.photos/seed/lasa-potala/800/500" alt="布达拉宫" class="w-full h-72 object-cover rounded-xl shadow-lg">
+            </div>
+            <div class="md:w-1/2">
+                <h3 class="text-2xl font-bold text-gray-900 mb-3">
+                    <i class="fas fa-landmark text-red-600 mr-2"></i>布达拉宫
+                </h3>
+                <p class="text-gray-600 leading-relaxed mb-4">
+                    布达拉宫是拉萨的地标性建筑，也是世界上海拔最高、最宏伟的宫殿。始建于公元7世纪
+                    松赞干布时期，后经多次扩建形成今日的规模。整座宫殿依山而建，红宫和白宫错落有致，
+                    金碧辉煌。宫内珍藏有大量壁画、佛塔、塑像和唐卡，被誉为"世界屋脊的明珠"，
+                    1994年被列入《世界遗产名录》。
+                </p>
+                <div class="flex flex-wrap gap-2">
+                    <span class="bg-blue-100 text-blue-700 text-xs px-3 py-1 rounded-full">⭐ 必游景点</span>
+                    <span class="bg-red-100 text-red-700 text-xs px-3 py-1 rounded-full">🏛️ 世界遗产</span>
+                    <span class="bg-yellow-100 text-yellow-700 text-xs px-3 py-1 rounded-full">📸 经典机位</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 景点 2：纳木错 -->
+        <div class="flex flex-col md:flex-row-reverse items-center gap-8 mb-16">
+            <div class="md:w-1/2">
+                <img src="https://picsum.photos/seed/lasa-namucuo/800/500" alt="纳木错" class="w-full h-72 object-cover rounded-xl shadow-lg">
+            </div>
+            <div class="md:w-1/2">
+                <h3 class="text-2xl font-bold text-gray-900 mb-3">
+                    <i class="fas fa-water text-blue-500 mr-2"></i>纳木错
+                </h3>
+                <p class="text-gray-600 leading-relaxed mb-4">
+                    纳木错是西藏三大圣湖之一，藏语意为"天湖"，湖面海拔4718米。湖水清澈湛蓝，
+                    与远处的念青唐古拉山雪峰交相辉映，景色壮丽神圣。湖畔的扎西半岛是观赏纳木错
+                    日出的最佳地点，当第一缕阳光洒在湖面上，整片湖水仿佛被点燃，令人震撼不已。
+                </p>
+                <div class="flex flex-wrap gap-2">
+                    <span class="bg-blue-100 text-blue-700 text-xs px-3 py-1 rounded-full">⭐ 必游景点</span>
+                    <span class="bg-cyan-100 text-cyan-700 text-xs px-3 py-1 rounded-full">🏔️ 圣湖风光</span>
+                    <span class="bg-purple-100 text-purple-700 text-xs px-3 py-1 rounded-full">🌅 日出圣地</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 景点 3：大昭寺 + 八廓街 -->
+        <div class="flex flex-col md:flex-row items-center gap-8 mb-16">
+            <div class="md:w-1/2">
+                <img src="https://picsum.photos/seed/lasa-jokhang/800/500" alt="大昭寺" class="w-full h-72 object-cover rounded-xl shadow-lg">
+            </div>
+            <div class="md:w-1/2">
+                <h3 class="text-2xl font-bold text-gray-900 mb-3">
+                    <i class="fas fa-place-of-worship text-amber-600 mr-2"></i>大昭寺 & 八廓街
+                </h3>
+                <p class="text-gray-600 leading-relaxed mb-4">
+                    大昭寺是藏传佛教最神圣的寺庙之一，供奉着释迦牟尼12岁等身像（觉卧佛）。
+                    寺前终日香火缭绕，虔诚的信徒在此磕长头朝拜。围绕大昭寺的八廓街是拉萨最古老
+                    的街道，也是藏民心中的"圣路"。街道两旁店铺林立，汇聚了藏式手工艺品、
+                    唐卡、藏香等特色商品，是感受藏族文化的绝佳去处。
+                </p>
+                <div class="flex flex-wrap gap-2">
+                    <span class="bg-blue-100 text-blue-700 text-xs px-3 py-1 rounded-full">⭐ 必游景点</span>
+                    <span class="bg-amber-100 text-amber-700 text-xs px-3 py-1 rounded-full">🙏 信仰圣地</span>
+                    <span class="bg-pink-100 text-pink-700 text-xs px-3 py-1 rounded-full">🛍️ 特色购物</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 旅行小贴士 -->
+        <div class="bg-blue-50 rounded-xl p-8 mb-8">
+            <h3 class="text-xl font-bold text-gray-900 mb-4">
+                <i class="fas fa-lightbulb text-yellow-500 mr-2"></i>旅行小贴士
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm text-gray-600">
+                <div class="flex items-start space-x-2">
+                    <i class="fas fa-calendar-alt text-blue-500 mt-1"></i>
+                    <span><strong>最佳季节：</strong>6-9月，气候温和，氧气含量较高</span>
+                </div>
+                <div class="flex items-start space-x-2">
+                    <i class="fas fa-heartbeat text-blue-500 mt-1"></i>
+                    <span><strong>高原注意：</strong>提前做好高反准备，抵达后避免剧烈运动，多喝水</span>
+                </div>
+                <div class="flex items-start space-x-2">
+                    <i class="fas fa-clock text-blue-500 mt-1"></i>
+                    <span><strong>建议游玩：</strong>4-6天，适应高反1天+布达拉宫大昭寺2天+纳木错1天</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 返回首页 -->
+        <div class="text-center">
+            <a href="index.html" class="inline-flex items-center text-blue-600 hover:text-blue-800 font-medium">
+                <i class="fas fa-arrow-left mr-2"></i> 返回首页
+            </a>
+        </div>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="mt-12 pt-8 pb-4 border-t border-gray-200">
+        <div class="text-center text-gray-500 text-sm">
+            <p>© 2026 旅游风光展示平台. All rights reserved.</p>
+            <p class="mt-2">探索世界之美，记录旅途精彩</p>
+        </div>
+    </footer>
+</body>
+</html>

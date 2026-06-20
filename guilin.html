@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>桂林 - 山水画卷 | 旅游风光</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50">
+    <!-- 导航栏（与首页一致） -->
+    <nav class="bg-white shadow-md sticky top-0 z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <a href="456.html" class="navbar-link px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-blue-600 transition duration-200">
+                        <i class="fas fa-home mr-2"></i>首页
+                    </a>
+                    <a href="#" class="navbar-link ml-4 px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-blue-600 transition duration-200">
+                        <i class="fas fa-store mr-2"></i>商城
+                    </a>
+                </div>
+                <div class="flex items-center w-full max-w-md mx-4">
+                    <input type="text" placeholder="搜索你想去的地方..." class="w-full px-4 py-2 border border-gray-300 rounded-l-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <button class="bg-blue-600 text-white px-4 py-2 rounded-r-lg hover:bg-blue-700">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+                <div class="flex items-center space-x-3">
+                    <a href="login.html" id="loginBtn" class="px-4 py-2 text-sm font-medium text-blue-600 hover:bg-blue-50 rounded-md transition duration-200">登录</a>
+                    <a href="register.html" id="registerBtn" class="px-4 py-2 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-md transition duration-200">注册</a>
+                    <a href="#" id="userAvatar" class="hidden ml-3">
+                        <img src="images/to.webp" alt="头像" class="w-8 h-8 rounded-full cursor-pointer">
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <script>
+        // 页面加载时检查登录状态
+        window.addEventListener('DOMContentLoaded', function() {
+            const isLoggedIn = localStorage.getItem('isLoggedIn');
+            const loginBtn = document.getElementById("loginBtn");
+            const registerBtn = document.getElementById("registerBtn");
+            const userAvatar = document.getElementById("userAvatar");
+
+            if (isLoggedIn === 'true') {
+                // 已登录：隐藏登录注册按钮，显示头像
+                loginBtn.style.display = 'none';
+                registerBtn.style.display = 'none';
+                userAvatar.classList.remove('hidden');
+                userAvatar.classList.add('inline-block');
+            } else {
+                // 未登录：显示登录注册按钮，隐藏头像
+                loginBtn.style.display = 'inline';
+                registerBtn.style.display = 'inline';
+                userAvatar.classList.add('hidden');
+            }
+        });
+
+        // 点击头像跳转到个人中心
+document.getElementById("userAvatar").addEventListener('click', function(e) {
+    e.preventDefault();
+    window.location.href = 'zhanghao.html';
+});
+    </script>
+
+    <!-- Hero 大图区 -->
+    <div class="relative h-[400px] md:h-[500px] overflow-hidden">
+        <img src="https://picsum.photos/seed/guilin-hero/1600/900" alt="桂林山水" class="w-full h-full object-cover">
+        <div class="absolute inset-0 bg-black bg-opacity-40 flex flex-col items-center justify-center text-white">
+            <h1 class="text-5xl md:text-6xl font-bold mb-4">桂林</h1>
+            <p class="text-xl md:text-2xl font-light">山水甲天下 · 人在画中游</p>
+            <div class="mt-6 flex items-center space-x-2 text-sm">
+                <span class="bg-white bg-opacity-20 px-4 py-1 rounded-full">漓江</span>
+                <span class="bg-white bg-opacity-20 px-4 py-1 rounded-full">阳朔</span>
+                <span class="bg-white bg-opacity-20 px-4 py-1 rounded-full">象鼻山</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 内容区 -->
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+        <!-- 简介 -->
+        <div class="text-center mb-12">
+            <h2 class="text-3xl font-bold text-gray-900 mb-4">走进桂林</h2>
+            <p class="text-gray-600 max-w-3xl mx-auto leading-relaxed">
+                桂林，世界著名的风景游览城市，享有"桂林山水甲天下"的美誉。典型的喀斯特地貌构成了
+                别具一格的桂林山水——山青、水秀、洞奇、石美。漓江两岸峰林耸立，如诗如画，是无数
+                旅行者心中的理想目的地。
+            </p>
+        </div>
+
+        <!-- 景点 1：漓江 -->
+        <div class="flex flex-col md:flex-row items-center gap-8 mb-16">
+            <div class="md:w-1/2">
+                <img src="https://picsum.photos/seed/guilin-lijiang/800/500" alt="漓江风光" class="w-full h-72 object-cover rounded-xl shadow-lg">
+            </div>
+            <div class="md:w-1/2">
+                <h3 class="text-2xl font-bold text-gray-900 mb-3">
+                    <i class="fas fa-water text-blue-500 mr-2"></i>漓江
+                </h3>
+                <p class="text-gray-600 leading-relaxed mb-4">
+                    漓江发源于桂林东北的猫儿山，流经桂林、阳朔，全长约164公里。沿途峰林倒影、
+                    碧水萦回，构成了一幅长达百里的山水画卷。著名的九马画山、黄布倒影等景观就
+                    位于漓江之上，20元人民币背面的图案正是取自漓江黄布倒影。
+                </p>
+                <div class="flex flex-wrap gap-2">
+                    <span class="bg-blue-100 text-blue-700 text-xs px-3 py-1 rounded-full">⭐ 必游景点</span>
+                    <span class="bg-green-100 text-green-700 text-xs px-3 py-1 rounded-full">🚤 竹筏漂流</span>
+                    <span class="bg-yellow-100 text-yellow-700 text-xs px-3 py-1 rounded-full">📸 摄影圣地</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 景点 2：阳朔 -->
+        <div class="flex flex-col md:flex-row-reverse items-center gap-8 mb-16">
+            <div class="md:w-1/2">
+                <img src="https://picsum.photos/seed/guilin-yangshuo/800/500" alt="阳朔风光" class="w-full h-72 object-cover rounded-xl shadow-lg">
+            </div>
+            <div class="md:w-1/2">
+                <h3 class="text-2xl font-bold text-gray-900 mb-3">
+                    <i class="fas fa-mountain text-green-500 mr-2"></i>阳朔
+                </h3>
+                <p class="text-gray-600 leading-relaxed mb-4">
+                    "桂林山水甲天下，阳朔山水甲桂林"。阳朔以其秀丽的山水田园风光闻名于世。
+                    遇龙河竹筏漂流、十里画廊骑行、西街夜生活都是阳朔不可错过的体验。登顶
+                    相公山可俯瞰漓江大拐弯的壮丽全景，是摄影爱好者的天堂。
+                </p>
+                <div class="flex flex-wrap gap-2">
+                    <span class="bg-blue-100 text-blue-700 text-xs px-3 py-1 rounded-full">⭐ 必游景点</span>
+                    <span class="bg-purple-100 text-purple-700 text-xs px-3 py-1 rounded-full">🚲 骑行天堂</span>
+                    <span class="bg-pink-100 text-pink-700 text-xs px-3 py-1 rounded-full">🌙 西街夜市</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 景点 3：象鼻山 + 两江四湖 -->
+        <div class="flex flex-col md:flex-row items-center gap-8 mb-16">
+            <div class="md:w-1/2">
+                <img src="https://picsum.photos/seed/guilin-xiangbi/800/500" alt="象鼻山" class="w-full h-72 object-cover rounded-xl shadow-lg">
+            </div>
+            <div class="md:w-1/2">
+                <h3 class="text-2xl font-bold text-gray-900 mb-3">
+                    <i class="fas fa-landmark text-red-500 mr-2"></i>象鼻山 & 两江四湖
+                </h3>
+                <p class="text-gray-600 leading-relaxed mb-4">
+                    象鼻山是桂林的城市标志，因山形酷似一头巨象伸鼻汲水而得名。山上的普贤塔、
+                    山下的水月洞都是经典打卡点。夜晚乘船游览两江四湖（漓江、桃花江、榕湖、
+                    杉湖、桂湖、木龙湖），欣赏桂林的璀璨夜景与日月双塔的迷人灯光。
+                </p>
+                <div class="flex flex-wrap gap-2">
+                    <span class="bg-blue-100 text-blue-700 text-xs px-3 py-1 rounded-full">⭐ 必游景点</span>
+                    <span class="bg-indigo-100 text-indigo-700 text-xs px-3 py-1 rounded-full">🏛️ 城市地标</span>
+                    <span class="bg-teal-100 text-teal-700 text-xs px-3 py-1 rounded-full">🚢 夜游推荐</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 旅行小贴士 -->
+        <div class="bg-blue-50 rounded-xl p-8 mb-8">
+            <h3 class="text-xl font-bold text-gray-900 mb-4">
+                <i class="fas fa-lightbulb text-yellow-500 mr-2"></i>旅行小贴士
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm text-gray-600">
+                <div class="flex items-start space-x-2">
+                    <i class="fas fa-calendar-alt text-blue-500 mt-1"></i>
+                    <span><strong>最佳季节：</strong>4-10月，其中9-10月秋高气爽，最适合旅游</span>
+                </div>
+                <div class="flex items-start space-x-2">
+                    <i class="fas fa-utensils text-blue-500 mt-1"></i>
+                    <span><strong>特色美食：</strong>桂林米粉、啤酒鱼、田螺酿、荔浦芋扣肉</span>
+                </div>
+                <div class="flex items-start space-x-2">
+                    <i class="fas fa-clock text-blue-500 mt-1"></i>
+                    <span><strong>建议游玩：</strong>3-5天，可安排漓江一日游+阳朔两日游</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 返回首页 -->
+        <div class="text-center">
+            <a href="index.html" class="inline-flex items-center text-blue-600 hover:text-blue-800 font-medium">
+                <i class="fas fa-arrow-left mr-2"></i> 返回首页
+            </a>
+        </div>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="mt-12 pt-8 pb-4 border-t border-gray-200">
+        <div class="text-center text-gray-500 text-sm">
+            <p>© 2026 旅游风光展示平台. All rights reserved.</p>
+            <p class="mt-2">探索世界之美，记录旅途精彩</p>
+        </div>
+    </footer>
+</body>
+</html>
